@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Учебный проект по биологии о влиянии психоактивных веществ на подростков: основа — российские исследования, международные данные — для сравнения.">
+<title>Подросток и психоактивные вещества — проект по биологии</title>
+<style>
+:root{--ink:#252332;--muted:#696777;--purple:#61566f;--lav:#eeeaf3;--paper:#fbfafc;--line:#e4e0e9;--accent:#8b779e;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#292633,#5e536d);color:white;padding:22px max(5vw,22px) 76px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1180px;margin:auto}
+.brand{font-weight:750;letter-spacing:.03em}nav a{color:#f2eff5;text-decoration:none;font-size:.92rem;margin-left:17px}
+nav a:hover{text-decoration:underline}.hero{max-width:1180px;margin:65px auto 0;display:grid;grid-template-columns:1fr;gap:45px;align-items:center}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;color:#d7cde0;font-weight:700}
+h1{font-size:clamp(2.5rem,5vw,4.7rem);line-height:1.05;margin:15px 0 22px;letter-spacing:-.04em}
+.hero p{font-size:1.12rem;color:#eeeaf2;max-width:650px}
+.btn{display:inline-block;margin-top:12px;padding:12px 19px;border-radius:999px;background:#f3eef7;color:#332b3d;text-decoration:none;font-weight:700}
+main{max-width:1100px;margin:auto;padding:0 24px}
+section{padding:68px 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.76rem}
+h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.15;margin:9px 0 22px;letter-spacing:-.025em}
+h3{margin:0 0 9px;font-size:1.17rem}p{margin:0 0 14px}.lead{font-size:1.1rem;color:#4e4b59;max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:25px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 6px 20px #2c243008}
+.card p{color:var(--muted);font-size:.96rem;margin:0}
+.split{display:grid;grid-template-columns:1fr;gap:34px;align-items:center;margin-top:24px}
+.split img,
+.caption{font-size:.8rem;color:var(--muted);margin-top:7px}
+.callout{background:var(--lav);border-left:4px solid var(--accent);padding:19px 22px;border-radius:0 14px 14px 0;margin:22px 0}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}
+.stat{background:#302b39;color:white;border-radius:16px;padding:20px}.stat strong{font-size:2rem;display:block;line-height:1.2}.stat span{color:#e1dbe8;font-size:.9rem}
+ul{padding-left:22px}li{margin:7px 0}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.step{background:white;border:1px solid var(--line);padding:19px;border-radius:15px}.step:before{counter-increment:step;content:counter(step);display:inline-grid;place-items:center;background:var(--lav);color:var(--purple);width:30px;height:30px;border-radius:50%;font-weight:800;margin-right:8px}
+.sources a{color:#58496a;overflow-wrap:anywhere}footer{background:#292633;color:#eeeaf2;padding:35px 24px;text-align:center}footer p{max-width:850px;margin:5px auto;color:#c9c3d0;font-size:.9rem}
+.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:800px){nav{align-items:flex-start;flex-direction:column}nav a{margin:0 13px 0 0}.hero,.split{grid-template-columns:1fr;}.hero{margin-top:40px}.grid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr}.steps{grid-template-columns:1fr}section{padding:48px 0}}
+
+
+
+/* Премиальная анимация островков: глубина, свет, параллакс и мягкая физика */
+.card,.step,.stat,.callout{
+  --rx:0deg;--ry:0deg;--lift:0px;--scale:1;--glow-x:50%;--glow-y:50%;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  transform:perspective(1050px) translate3d(0,var(--lift),0)
+            rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--scale));
+  transform-style:preserve-3d;
+  will-change:transform,box-shadow;
+  transition:
+    transform .58s cubic-bezier(.16,1,.3,1),
+    box-shadow .48s cubic-bezier(.16,1,.3,1),
+    border-color .35s ease,
+    filter .4s ease;
+  box-shadow:
+    0 2px 0 rgba(68,48,84,.05),
+    0 9px 18px rgba(44,36,48,.07),
+    0 18px 34px rgba(44,36,48,.045),
+    inset 0 1px 0 rgba(255,255,255,.92);
+}
+.card::before,.step::before,.stat::before,.callout::before{
+  content:"";
+  position:absolute;inset:0;z-index:-1;
+  border-radius:inherit;pointer-events:none;
+  background:
+    radial-gradient(240px circle at var(--glow-x) var(--glow-y),
+      rgba(255,255,255,.72),transparent 62%),
+    linear-gradient(140deg,rgba(255,255,255,.34),transparent 48%,rgba(139,119,158,.09));
+  opacity:.46;
+  transition:opacity .4s ease;
+}
+.card::after,.step::after,.stat::after,.callout::after{
+  content:"";
+  position:absolute;inset:-1px;
+  border-radius:inherit;pointer-events:none;
+  border:1px solid rgba(255,255,255,0);
+  transition:border-color .4s ease,box-shadow .4s ease;
+}
+.card:hover,.step:hover,.stat:hover,.callout:hover,
+.card.is-tilting,.step.is-tilting,.stat.is-tilting,.callout.is-tilting{
+  --lift:-10px;--scale:1.035;
+  z-index:20;
+  border-color:rgba(139,119,158,.72);
+  filter:saturate(1.08);
+  box-shadow:
+    0 4px 0 rgba(68,48,84,.055),
+    0 14px 22px rgba(44,36,48,.10),
+    0 28px 48px rgba(44,36,48,.16),
+    0 0 38px rgba(139,119,158,.22),
+    inset 0 1px 0 rgba(255,255,255,.98);
+}
+.card:hover::before,.step:hover::before,.stat:hover::before,.callout:hover::before,
+.card.is-tilting::before,.step.is-tilting::before,.stat.is-tilting::before,.callout.is-tilting::before{
+  opacity:.95;
+}
+.card:hover::after,.step:hover::after,.stat:hover::after,.callout:hover::after,
+.card.is-tilting::after,.step.is-tilting::after,.stat.is-tilting::after,.callout.is-tilting::after{
+  border-color:rgba(169,145,194,.35);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);
+}
+.card h3,.step:before,.stat strong,.callout b{
+  display:inline-block;
+  transform:translateZ(28px);
+  transition:transform .5s cubic-bezier(.16,1,.3,1),color .3s ease;
+}
+.card p,.step p,.stat span{
+  transform:translateZ(15px);
+  transition:transform .5s cubic-bezier(.16,1,.3,1);
+}
+.card:hover h3,.step:hover:before,.stat:hover strong,.callout:hover b,
+.card.is-tilting h3,.step.is-tilting:before,.stat.is-tilting strong,.callout.is-tilting b{
+  transform:translateZ(42px);
+}
+.card:hover p,.step:hover p,.stat:hover span,
+.card.is-tilting p,.step.is-tilting p,.stat.is-tilting span{
+  transform:translateZ(22px);
+}
+section{transform:none!important;transition:none!important;box-shadow:none!important}
+section:hover{transform:none!important;box-shadow:none!important}
+.btn{
+  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease;
+}
+.btn:hover{
+  transform:translateY(-4px) scale(1.045);
+  box-shadow:0 12px 25px rgba(44,36,48,.18);
+}
+@media(hover:none){
+  .card:hover,.step:hover,.stat:hover,.callout:hover{
+    --lift:0px;--scale:1;filter:none;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.step,.stat,.callout,.btn{transition:none!important}
+}
+
+
+/* Мерцающий чёрно-серебристый текст при наведении */
+.card h3,.card p,.step,.stat strong,.stat span,.callout b,.callout{
+  background-size:220% 100%;
+}
+.card:hover h3,.card:hover p,
+.step:hover,.stat:hover strong,.stat:hover span,
+.callout:hover b,.callout:hover,
+.card.is-tilting h3,.card.is-tilting p,
+.step.is-tilting,.stat.is-tilting strong,.stat.is-tilting span,
+.callout.is-tilting b,.callout.is-tilting{
+  background-image:linear-gradient(110deg,
+    #17151b 0%,
+    #55515b 18%,
+    #c5c2ca 34%,
+    #46424c 49%,
+    #e2e0e6 58%,
+    #55515b 72%,
+    #17151b 100%);
+  background-size:220% 100%;
+  background-position:200% 0;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  animation:garlandShimmer 5.8s ease-in-out infinite;
+}
+@keyframes garlandShimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-20% 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .card:hover h3,.card:hover p,.step:hover,.stat:hover strong,.stat:hover span,
+  .callout:hover b,.callout:hover,.card.is-tilting h3,.card.is-tilting p,
+  .step.is-tilting,.stat.is-tilting strong,.stat.is-tilting span,
+  .callout.is-tilting b,.callout.is-tilting{animation:none}
+}
+
+
+
+/* Дополнительный кинематографичный слой анимаций — без смены исходного дизайна */
+:root{--motion-ease:cubic-bezier(.2,.8,.2,1)}
+body{background-image:radial-gradient(ellipse at 8% 12%,rgba(190,171,211,.13),transparent 34%),radial-gradient(ellipse at 92% 38%,rgba(204,194,221,.12),transparent 31%);background-attachment:fixed}
+header{position:relative;isolation:isolate;overflow:hidden}
+header:before,header:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+header:before{width:440px;height:440px;right:-110px;top:-250px;background:radial-gradient(circle,rgba(210,191,231,.27),rgba(210,191,231,0) 68%);animation:auroraDrift 13s ease-in-out infinite alternate}
+header:after{width:360px;height:360px;left:-180px;bottom:-260px;background:radial-gradient(circle,rgba(153,132,178,.25),rgba(153,132,178,0) 70%);animation:auroraDrift 17s ease-in-out infinite alternate-reverse}
+@keyframes auroraDrift{from{transform:translate3d(-18px,-8px,0) scale(.9)}to{transform:translate3d(35px,28px,0) scale(1.18)}}
+nav a{position:relative;transition:color .25s ease,text-shadow .25s ease}
+nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;border-radius:4px;background:#d9c9e8;transition:right .35s var(--motion-ease)}
+nav a:hover{color:#fff;text-shadow:0 0 15px rgba(235,220,255,.55)}nav a:hover:after{right:0}
+.hero .kicker{animation:softAppear .9s both}.hero h1{animation:heroRise 1s .08s both}.hero p{animation:softAppear 1s .2s both}.hero .btn{animation:softAppear 1s .32s both}
+@keyframes heroRise{from{opacity:0;transform:translateY(24px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes softAppear{from{opacity:0}to{opacity:1}}
+.card,.step,.stat,.callout{--spot-x:50%;--spot-y:50%;overflow:hidden}
+.card:before,.step:before,.stat:before,.callout:before{transition:opacity .45s ease,background-position .7s ease}
+.card:after,.step:after,.stat:after,.callout:after{background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.7) 48%,transparent 72%);background-size:230% 100%;background-position:130% 0;opacity:0;transition:opacity .35s ease,background-position .8s ease}
+.card:hover:after,.step:hover:after,.stat:hover:after,.callout:hover:after,.is-tilting.card:after,.is-tilting.step:after,.is-tilting.stat:after,.is-tilting.callout:after{opacity:.8;background-position:-80% 0}
+.card,.step,.stat{animation:cardSettle .8s both}
+@keyframes cardSettle{from{opacity:.72;transform:translateY(12px) scale(.985)}to{opacity:1}}
+.btn{position:relative;overflow:hidden;isolation:isolate}.btn:after{content:"";position:absolute;z-index:-1;top:-80%;bottom:-80%;left:-55%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transition:left .7s ease}.btn:hover:after{left:130%}
+section h2{position:relative;width:fit-content;max-width:100%}section h2:after{content:"";display:block;width:52px;height:3px;margin-top:12px;border-radius:5px;background:linear-gradient(90deg,#8b779e,#d5c9e1);transition:width .5s var(--motion-ease)}section h2:hover:after{width:100%}
+.reveal{opacity:0;transform:translateY(0);filter:none;transition:opacity 1.8s linear !important;will-change:opacity}
+.reveal.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.reveal-stagger>*{transition-delay:0ms !important;animation-delay:0ms !important}
+@media(hover:hover) and (pointer:fine){.card:hover,.step:hover,.stat:hover,.callout:hover{transform:perspective(1050px) translate3d(0,var(--lift),0) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--scale)) translateZ(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
+
+
+
+/* Premium interaction system: magnetic response, liquid glass and tactile controls */
+:root{--premium-ease:cubic-bezier(.22,1,.36,1);--cursor-x:0px;--cursor-y:0px}
+@media (hover:hover) and (pointer:fine){
+  body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button{cursor:none}
+  .cursor-orb,.cursor-core{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;border-radius:50%;transform:translate3d(-100px,-100px,0);will-change:transform,width,height,opacity;}
+  .cursor-orb{width:38px;height:38px;border:1px solid rgba(255,255,255,.82);background:rgba(255,255,255,.10);backdrop-filter:blur(5px);box-shadow:0 0 0 1px rgba(67,53,82,.12),0 5px 22px rgba(38,30,49,.16);transition:width .32s var(--premium-ease),height .32s var(--premium-ease),background .3s ease,border-color .3s ease,opacity .25s ease}
+  .cursor-core{width:5px;height:5px;background:#fff;box-shadow:0 0 0 1px rgba(45,35,55,.22);transition:opacity .2s ease}
+  .cursor-orb.is-active{width:62px;height:62px;background:rgba(221,210,235,.22);border-color:rgba(255,255,255,.98)}
+  .cursor-orb.is-pressing{width:28px;height:28px;background:rgba(255,255,255,.38)}
+  .cursor-orb.is-hidden,.cursor-core.is-hidden{opacity:0}
+}
+.card,.step,.stat,.callout{--liquid-x:50%;--liquid-y:50%;--mag-x:0px;--mag-y:0px;}
+@media (hover:hover) and (pointer:fine){
+  .card,.step,.stat,.callout{transition:transform .55s var(--premium-ease),box-shadow .5s var(--premium-ease),border-color .35s ease,filter .4s ease;}
+  .card .liquid-layer,.step .liquid-layer,.stat .liquid-layer,.callout .liquid-layer{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;overflow:hidden;transition:opacity .4s ease;background:radial-gradient(260px circle at var(--liquid-x) var(--liquid-y),rgba(255,255,255,.55),rgba(218,205,234,.16) 28%,transparent 68%);mix-blend-mode:screen}
+  .card:hover .liquid-layer,.step:hover .liquid-layer,.stat:hover .liquid-layer,.callout:hover .liquid-layer{opacity:.9}
+  .card h3,.card p,.step,.stat strong,.stat span,.callout b{position:relative;z-index:1}
+  .btn{--btn-x:50%;--btn-y:50%;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.58);background:radial-gradient(130px circle at var(--btn-x) var(--btn-y),#fff 0%,#f3eef7 48%,#e8e0ef 100%);box-shadow:0 8px 20px rgba(34,26,44,.12),inset 0 1px 0 rgba(255,255,255,.95);transition:transform .32s var(--premium-ease),box-shadow .35s ease,filter .35s ease}
+  .btn:before{content:"";position:absolute;inset:1px;border-radius:inherit;z-index:-1;background:linear-gradient(115deg,rgba(255,255,255,.0) 15%,rgba(255,255,255,.82) 48%,rgba(255,255,255,0) 72%);transform:translateX(-130%) skewX(-18deg);transition:transform .85s var(--premium-ease)}
+  .btn:hover:before{transform:translateX(130%) skewX(-18deg)}
+  .btn:hover{filter:saturate(1.12);box-shadow:0 15px 32px rgba(34,26,44,.2),0 0 0 5px rgba(210,195,226,.18),inset 0 1px 0 #fff}
+  nav a{display:inline-block;transition:transform .28s var(--premium-ease),color .25s ease,text-shadow .25s ease}
+  nav a:hover{transform:translateY(-2px)}
+  section h2{transition:letter-spacing .45s var(--premium-ease),text-shadow .35s ease}
+  section h2:hover{letter-spacing:-.04em;text-shadow:0 8px 28px rgba(97,86,111,.16)}
+  .card:hover h3,.step:hover,.stat:hover strong,.callout:hover b{ text-shadow:0 3px 18px rgba(126,103,151,.17)}
+}
+@media(hover:none),(pointer:coarse){.cursor-orb,.cursor-core{display:none!important}.card,.step,.stat,.callout,.btn{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.cursor-orb,.cursor-core{display:none!important}.liquid-layer{display:none!important}}
+
+
+/* Visible green accent stripes on the content islands */
+.card, .step, .callout {
+  border-left: 5px solid #69a9a4 !important;
+  background-clip: padding-box;
+}
+.card, .step {
+  position: relative;
+}
+.card::marker, .step::marker { color: #69a9a4; }
+@media (max-width: 800px) {
+  .card, .step, .callout { border-left-width: 5px !important; }
+}
+
+
+/* Responsive layout: desktop, tablet and phones */
+html { -webkit-text-size-adjust: 100%; }
+body { min-width: 320px; overflow-x: hidden; }
+img, video, iframe, svg { max-width: 100%; }
+main { width: min(100% - 48px, 1100px); }
+header { padding-left: max(24px, calc((100vw - 1180px)/2)); padding-right: max(24px, calc((100vw - 1180px)/2)); }
+nav { width: 100%; flex-wrap: wrap; }
+nav > div:last-child { display:flex; flex-wrap:wrap; gap: 8px 18px; }
+nav a { margin-left: 0; white-space: nowrap; }
+.hero { width: 100%; }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); }
+.statrow { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card, .step, .stat, .callout { min-width: 0; overflow-wrap: anywhere; }
+.sources a { word-break: break-word; }
+section { scroll-margin-top: 16px; }
+
+@media (min-width: 1200px) {
+  main { padding-left: 28px; padding-right: 28px; }
+  .hero { max-width: 1180px; }
+}
+@media (max-width: 800px) {
+  header { padding: 18px 22px 54px; }
+  nav { gap: 14px; }
+  nav > div:last-child {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 3px 2px 10px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav a { flex: 0 0 auto; font-size: .88rem; }
+  .hero { margin-top: 34px; gap: 22px; }
+  h1 { font-size: clamp(2.15rem, 8vw, 3.5rem); line-height: 1.06; }
+  .hero p, .lead { font-size: 1rem; }
+  main { width: min(100% - 36px, 680px); padding: 0; }
+  section { padding: 42px 0; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+  .statrow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .stat { padding: 16px; }
+  .stat strong { font-size: clamp(1.45rem, 4vw, 2rem); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { padding: 18px; }
+  .step { padding: 16px; }
+  footer { padding: 30px 18px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 15px; line-height: 1.65; }
+  header { padding: 16px 18px 42px; }
+  .brand { font-size: .96rem; }
+  .hero { margin-top: 27px; }
+  .kicker, .eyebrow { font-size: .68rem; letter-spacing: .12em; }
+  h1 { font-size: clamp(2rem, 10vw, 2.8rem); margin: 12px 0 17px; }
+  h2 { font-size: clamp(1.65rem, 7.5vw, 2.15rem); }
+  h3 { font-size: 1.08rem; }
+  main { width: calc(100% - 32px); }
+  section { padding: 35px 0; }
+  .grid, .statrow, .steps, .split { grid-template-columns: 1fr; }
+  .grid { gap: 12px; }
+  .statrow { gap: 10px; }
+  .stat { display: grid; grid-template-columns: minmax(88px, auto) 1fr; align-items: center; gap: 10px; }
+  .stat strong { margin: 0; font-size: 1.7rem; }
+  .card, .step { padding: 17px; }
+  .callout { padding: 16px 17px; margin: 18px 0; }
+  .btn { max-width: 100%; padding: 11px 17px; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  footer { padding: 26px 16px; }
+}
+/* Touch screens: keep the 3D look subtle and avoid hover-only movement */
+@media (hover: none), (pointer: coarse) {
+  .card, .step, .stat, .callout {
+    transform: none !important;
+    will-change: auto;
+    transition: box-shadow .25s ease, border-color .25s ease;
+  }
+  .card:active, .step:active, .stat:active, .callout:active {
+    box-shadow: 0 8px 22px rgba(44,36,48,.12);
+  }
+  .card:hover, .step:hover, .stat:hover, .callout:hover {
+    --lift: 0px; --scale: 1;
+    filter: none;
+  }
+  .btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+</style>
+
+<style id="calm-reveal-override">
+/* Calm scroll reveal: no bounce, no spring, no upward pop */
+.reveal,
+.reveal.revealed,
+.reveal.visible,
+.reveal.in-view {
+  transform: none !important;
+  filter: none !important;
+  transition: opacity 1.8s linear !important;
+  animation: none !important;
+}
+.reveal { opacity: 0; }
+.reveal.revealed,
+.reveal.visible,
+.reveal.in-view { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.revealed, .reveal.visible, .reveal.in-view {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+</style>
+
+
+<style id="compact-glass-cursor">
+/* Smaller glass cursor: keeps text readable while retaining the premium look */
+.cursor-orb {
+  width: 20px !important;
+  height: 20px !important;
+  border-width: 1px !important;
+  backdrop-filter: blur(7px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(135%) !important;
+  box-shadow: inset 0 0 7px rgba(255,255,255,.18),
+              0 0 0 1px rgba(104,83,127,.08),
+              0 3px 12px rgba(52,39,68,.10) !important;
+}
+.cursor-orb:before { inset: 3px !important; }
+.cursor-orb.is-active {
+  width: 29px !important;
+  height: 29px !important;
+}
+.cursor-orb.is-pressing {
+  width: 16px !important;
+  height: 16px !important;
+}
+.cursor-core {
+  width: 3px !important;
+  height: 3px !important;
+}
+</style>
+
+
+<style id="fresh-balanced-color-palette">
+/* A balanced premium palette: ink navy, soft ivory, teal, lavender and warm coral */
+:root {
+  --ink:#24283a;
+  --muted:#697084;
+  --purple:#625b86;
+  --lav:#f0eef9;
+  --paper:#f8f9fc;
+  --line:#e4e7f0;
+  --accent:#7180b7;
+  --white:#ffffff;
+}
+body {
+  color:#24283a;
+  background-color:#f8f9fc;
+  background-image:
+    radial-gradient(ellipse at 7% 10%,rgba(121,160,190,.15),transparent 34%),
+    radial-gradient(ellipse at 92% 30%,rgba(180,157,211,.14),transparent 32%),
+    radial-gradient(ellipse at 55% 88%,rgba(238,184,158,.10),transparent 35%);
+}
+header {
+  background:linear-gradient(118deg,#252b43 0%,#41466a 52%,#5b5278 100%);
+}
+header:before {
+  background:radial-gradient(circle,rgba(132,202,199,.30),rgba(132,202,199,0) 68%);
+}
+header:after {
+  background:radial-gradient(circle,rgba(224,174,157,.25),rgba(224,174,157,0) 70%);
+}
+.kicker {color:#b9e2df}
+nav a:after {background:linear-gradient(90deg,#9edbd4,#f0c6a9)}
+.btn {
+  background:linear-gradient(115deg,#f4f1fb,#e8f4f3 58%,#fff0e8);
+  color:#30364d;
+  box-shadow:0 5px 18px rgba(18,30,55,.12);
+}
+.eyebrow {color:#647ba9}
+h2:after,section h2:after {
+  background:linear-gradient(90deg,#72b8b2,#a99acb,#e6b39e);
+}
+.card,.step {
+  border-color:#e4e7f0;
+  background:rgba(255,255,255,.94);
+}
+.card:nth-child(3n+1) {background:linear-gradient(145deg,#fff 0%,#f2f7fb 100%)}
+.card:nth-child(3n+2) {background:linear-gradient(145deg,#fff 0%,#f6f3fb 100%)}
+.card:nth-child(3n) {background:linear-gradient(145deg,#fff 0%,#fff6f1 100%)}
+.callout {
+  background:linear-gradient(115deg,#eef5f7,#f3eff9 62%,#fff4ee);
+  border-left-color:#78aaa9;
+}
+.step:before {
+  background:linear-gradient(135deg,#e4f2f0,#eee8f8);
+  color:#4e6684;
+}
+.stat {
+  background:linear-gradient(135deg,#303951 0%,#46536e 58%,#625779 100%);
+}
+.stat:nth-child(3n+2) {
+  background:linear-gradient(135deg,#344d59 0%,#477174 100%);
+}
+.stat:nth-child(3n) {
+  background:linear-gradient(135deg,#51445f 0%,#77617a 100%);
+}
+.sources a {color:#526f9e}
+footer {
+  background:linear-gradient(115deg,#252b43,#41466a 60%,#514965);
+}
+.card:hover,.step:hover,.stat:hover,.callout:hover,
+.card.is-tilting,.step.is-tilting,.stat.is-tilting,.callout.is-tilting {
+  border-color:rgba(112,164,169,.62);
+  box-shadow:
+    0 4px 0 rgba(68,48,84,.045),
+    0 14px 22px rgba(44,48,68,.09),
+    0 28px 48px rgba(44,48,68,.13),
+    0 0 34px rgba(119,170,174,.17),
+    inset 0 1px 0 rgba(255,255,255,.98);
+}
+.card:hover:after,.step:hover:after,.stat:hover:after,.callout:hover:after,
+.is-tilting.card:after,.is-tilting.step:after,.is-tilting.stat:after,.is-tilting.callout:after {
+  border-color:rgba(143,178,190,.34);
+}
+@media(prefers-reduced-motion:reduce) {
+  body {background-attachment:initial}
+}
+</style>
+
+</head>
+<body>
+<header>
+<nav><div class="brand">БИОЛОГИЯ · ПРОЕКТ</div><div>
+<a href="#about">Тема</a><a href="#brain">Мозг</a><a href="#effects">Последствия</a><a href="#data">Россия</a><a href="#international">Мир</a><a href="#prevention">Профилактика</a>
+</div></nav>
+<div class="hero">
+<div><div class="kicker">Учебный исследовательский проект</div>
+<h1>Подросток и психоактивные вещества</h1>
+<p>Как вещества, влияющие на нервную систему, могут отражаться на развитии мозга, здоровье, учёбе и отношениях — и что помогает подростку сделать безопасный выбор.</p>
+<a class="btn" href="#about">Изучить проект ↓</a></div>
+
+</div>
+</header>
+<main>
+<section id="about">
+<div class="eyebrow">01 · Введение</div><h2>О чём этот проект?</h2>
+<p class="lead">Подростковый возраст — период активного физического, эмоционального и интеллектуального развития. Поэтому важно понимать, как вещества, воздействующие на центральную нервную систему, могут влиять на самочувствие и повседневную жизнь.</p>
+<div class="grid">
+<div class="card"><h3>Цель</h3><p>Изучить влияние психоактивных веществ на организм подростка и объяснить значение профилактики.</p></div>
+<div class="card"><h3>Задачи</h3><p>Разобраться в понятии ПАВ, рассмотреть развитие мозга, возможные последствия и защитные факторы.</p></div>
+<div class="card"><h3>Методы</h3><p>Анализ российских научных публикаций и официальных материалов; международные исследования используются только для дополнительного сравнения.</p></div>
+</div>
+<div class="callout"><b>Главная мысль:</b> профилактика — это не запугивание, а достоверная информация, поддержка, навыки принятия решений и доступ к помощи.</div>
+</section>
+<section id="definition">
+<div class="eyebrow">02 · Основные понятия</div><h2>Что такое психоактивные вещества?</h2>
+<p>Психоактивные вещества (ПАВ) — это вещества, которые воздействуют на центральную нервную систему и могут менять настроение, восприятие, внимание, мышление или поведение. К этой широкой группе относятся, например, алкоголь и никотин, а также некоторые лекарства при неправильном применении и запрещённые наркотические вещества.</p>
+<div class="grid">
+<div class="card"><h3>Воздействие на мозг</h3><p>Могут изменять работу систем передачи сигналов между нервными клетками.</p></div>
+<div class="card"><h3>Разные риски</h3><p>Последствия зависят от вещества, возраста, состояния здоровья и обстоятельств воздействия.</p></div>
+<div class="card"><h3>Не всё одинаково</h3><p>Медицинское применение лекарства по назначению врача отличается от его немедицинского употребления.</p></div>
+</div>
+<p class="small">Определение основано на материалах Всемирной организации здравоохранения.</p>
+</section>
+<section id="brain">
+<div class="eyebrow">03 · Биология</div><h2>Почему подростковый мозг особенно уязвим?</h2>
+<div class="split">
+<div><p>В подростковом возрасте мозг продолжает перестраиваться: укрепляются часто используемые нейронные связи, формируются навыки планирования и самоконтроля. Разные мозговые системы созревают с разной скоростью.</p>
+<p>Префронтальная кора участвует в планировании, оценке последствий и контроле импульсов. Её развитие продолжается и после подросткового возраста. Воздействие психоактивных веществ в этот период может мешать нормальным процессам развития.</p>
+<div class="callout">Это не означает, что каждый подросток обязательно столкнётся с проблемами. Риски различаются, а ранняя профилактика и поддержка имеют большое значение.</div></div>
+
+</div>
+</section>
+<section id="effects">
+<div class="eyebrow">04 · Возможные последствия</div><h2>Как это может повлиять на жизнь?</h2>
+<p class="lead">Воздействие может быть кратковременным или длительным. Оно не одинаково для всех и зависит от множества факторов. Ниже — основные области, в которых могут возникать проблемы.</p>
+<div class="grid">
+<div class="card"><h3>Память и внимание</h3><p>Могут ухудшаться концентрация, запоминание новой информации и способность учиться.</p></div>
+<div class="card"><h3>Эмоциональное состояние</h3><p>Возможны перепады настроения, тревожность и трудности с регулированием эмоций.</p></div>
+<div class="card"><h3>Физическое здоровье</h3><p>Могут страдать сон, сердечно-сосудистая система и другие функции организма.</p></div>
+<div class="card"><h3>Самоконтроль</h3><p>Может становиться сложнее оценивать последствия решений и контролировать импульсивные действия.</p></div>
+<div class="card"><h3>Учёба</h3><p>Проблемы с вниманием и памятью способны отражаться на посещаемости и школьных результатах.</p></div>
+<div class="card"><h3>Отношения</h3><p>Конфликты, потеря доверия и социальная изоляция могут затрагивать семью и друзей.</p></div>
+</div>
+<div class="split">
+
+<div><h3>Почему страдает обучение?</h3><p>Обучение требует согласованной работы памяти, внимания, мотивации и исполнительных функций. Если их работа нарушается, выполнение школьных задач может становиться сложнее.</p><p class="small">Иллюстрация предоставлена исследовательской лабораторией Zuckerman Institute Колумбийского университета.</p></div>
+</div>
+</section>
+<section id="data">
+<div class="eyebrow">05 · Российские исследования</div><h2>Что показывают исследования в России?</h2>
+<p class="lead">Основу проекта составляют российские научные публикации и данные профилактических медицинских осмотров. Эти исследования различаются по годам, возрасту участников и методам сбора информации, поэтому их показатели важно рассматривать отдельно.</p>
+<div class="grid">
+<div class="card"><h3>18 222 подростка</h3><p>Общероссийский мониторинг сельских школьников 15–17 лет, проведённый в 2016–2017 годах. Авторы — Е.С. Скворцова и Н.П. Лушкина. Данные получены с помощью анонимного анкетирования.</p></div>
+<div class="card"><h3>445 учащихся</h3><p>Российское исследование профилактической работы среди школьников 14–17 лет. В публикации В.И. Тимошилова и А.Г. Ластовецкого рассматриваются лекции специалистов, занятия, тренинги и тематические видеоматериалы.</p></div>
+<div class="card"><h3>555 984 обучающихся</h3><p>Столько детей и подростков прошли профилактические медицинские осмотры в 2020 году. В публикации А.Ю. Абрамова и соавторов указано 425 выявленных фактов.</p></div>
+</div>
+<div class="statrow">
+<div class="stat"><strong>2016–2017</strong><span>годы мониторинга сельских подростков</span></div>
+<div class="stat"><strong>14–17</strong><span>лет — участники исследования профилактики</span></div>
+<div class="stat"><strong>≈0,08%</strong><span>425 случаев среди 555 984 обследованных в 2020 году</span></div>
+</div>
+<div class="callout"><b>Важно правильно понимать цифры:</b> показатель около 0,08% относится только к выявленным фактам среди прошедших осмотры в 2020 году. Это не оценка распространённости среди всех подростков России. Мониторинг 18 222 сельских школьников также не представляет автоматически всех подростков страны.</div>
+<h3 style="margin-top:28px">Дополнительные российские материалы</h3>
+<p>Монография ФНИСЦ РАН рассматривает сопоставление исследований подросткового здоровья в семи регионах России в 1996 и 2017 годах. Отдельная публикация Н.Е. Солнцевой описывает мониторинговые исследования в Санкт-Петербурге в 2008–2010 годах. Последние данные являются историческими и не должны выдаваться за современную статистику.</p>
+</section>
+<section id="international">
+<div class="eyebrow">06 · Международное сравнение</div><h2>Что показывают европейские исследования?</h2>
+<p>Международное исследование ESPAD 2024 охватило 113 882 учащихся 15–16 лет из 37 европейских стран. Оно используется здесь только как дополнительный контекст, а не как замена российским данным.</p>
+<div class="statrow">
+<div class="stat"><strong>113 882</strong><span>участника исследования</span></div>
+<div class="stat"><strong>37</strong><span>европейских стран</span></div>
+<div class="stat"><strong>14%</strong><span>сообщили об опыте употребления запрещённого вещества хотя бы раз в жизни</span></div>
+</div>
+<div class="callout"><b>Ограничение сравнения:</b> 14% — показатель опыта «когда-либо в жизни» среди опрошенных школьников в странах ESPAD, а не доля регулярно употребляющих подростков и не российская статистика. Различия в странах, выборках и методиках не позволяют напрямую переносить эти данные на Россию.</div>
+</section>
+<section id="prevention">
+<div class="eyebrow">06 · Профилактика</div><h2>Что помогает защитить подростка?</h2>
+<div class="split">
+
+<div><p>Защитные факторы — это условия и навыки, которые помогают справляться со стрессом, принимать обдуманные решения и обращаться за поддержкой.</p>
+<ul><li>доверительные отношения с близкими взрослыми;</li><li>поддерживающая школьная и дружеская среда;</li><li>достоверная информация о здоровье;</li><li>полноценный сон, движение и регулярный отдых;</li><li>умение говорить «нет» давлению окружающих;</li><li>доступ к психологической и медицинской помощи.</li></ul></div>
+</div>
+<h3 style="margin-top:28px">Если возникла проблема</h3>
+<p>Не нужно справляться в одиночку или скрывать ситуацию из страха осуждения. Можно поговорить с родителем или другим надёжным взрослым, школьным психологом, врачом или специалистом по подростковому здоровью. Если кому-то прямо сейчас плохо или есть угроза здоровью, нужно немедленно обратиться к взрослому рядом и вызвать местную экстренную помощь.</p>
+</section>
+<section id="conclusion">
+<div class="eyebrow">07 · Итоги</div><h2>Выводы проекта</h2>
+<ol><li>Психоактивные вещества воздействуют на центральную нервную систему и могут менять психические процессы.</li><li>Подростковый мозг продолжает развиваться, поэтому профилактика в этом возрасте особенно важна.</li><li>Возможные последствия затрагивают здоровье, память, внимание, учёбу и отношения.</li><li>Достоверная информация, поддержка близких и доступ к специалистам помогают снижать риски.</li></ol>
+<p class="lead">Забота о здоровье сегодня помогает сохранить больше возможностей для учёбы, общения и будущих планов.</p>
+</section>
+<section id="sources" class="sources">
+<div class="eyebrow">09 · Источники</div><h2>Российские и международные материалы</h2>
+<h3>Российские исследования — основа проекта</h3>
+<ul>
+<li>Скворцова Е.С., Лушкина Н.П. Общероссийский мониторинг состояния здоровья и поведения сельских подростков 15–17 лет (2016–2017). <a href="https://journal-nriph.ru/index.php/journal/ru/article/view/770" target="_blank" rel="noopener">Научная статья</a>.</li>
+<li>Тимошилов В.И., Ластовецкий А.Г. Исследование профилактической работы среди школьников 14–17 лет. <a href="https://journal-nriph.ru/index.php/journal/ru/article/view/100" target="_blank" rel="noopener">Научная статья</a>.</li>
+<li>Абрамов А.Ю. и соавторы. Анализ профилактических медицинских осмотров обучающихся в 2018–2020 годах. <a href="https://www.mediasphera.ru/issues/profilakticheskaya-meditsina/2022/3/1230549482022031007" target="_blank" rel="noopener">Публикация в журнале «Профилактическая медицина»</a>.</li>
+<li>ФНИСЦ РАН. Материалы о подростковом здоровье и сопоставлении исследований в семи регионах России в 1996 и 2017 годах. <a href="https://www.isras.ru/publ.html?id=9982" target="_blank" rel="noopener">Издание ФНИСЦ РАН</a>.</li>
+<li>Солнцева Н.Е. Мониторинговые исследования аддиктивного поведения в Санкт-Петербурге (2008–2010). <a href="https://psyjournals.ru/nonserialpublications/addictive_behavior/contents/46116" target="_blank" rel="noopener">Материалы публикации</a>.</li>
+</ul>
+<h3 style="margin-top:24px">Международные источники — для дополнительного контекста</h3>
+<ul>
+<li>European Union Drugs Agency / ESPAD. <a href="https://www.euda.europa.eu/publications/joint-publications/espad-report-2024_en" target="_blank" rel="noopener">Европейский отчёт ESPAD 2024</a>.</li>
+<li>Всемирная организация здравоохранения. <a href="https://www.who.int/news-room/fact-sheets/detail/adolescents-health-risks-and-solutions/" target="_blank" rel="noopener">Здоровье подростков: риски и решения</a>.</li>
+<li>Всемирная организация здравоохранения. <a href="https://www.who.int/health-topics/drugs-psychoactive" target="_blank" rel="noopener">Психоактивные вещества: общие сведения</a>.</li>
+</ul>
+<p class="small">При использовании статистики необходимо учитывать год исследования, возраст участников, территорию и метод сбора данных. Данные разных исследований не следует объединять в один показатель.</p>
+</section>
+</main>
+<footer><b>Учебный проект по биологии</b><p>Тема: влияние психоактивных веществ на жизнь и здоровье подростка.</p><p>Основа статистического раздела — российские исследования. Международные данные приведены только для дополнительного сравнения.</p><p>Материал предназначен для просвещения и профилактики, не заменяет консультацию врача.</p></footer>
+
+<script>
+(() => {
+  const islands = document.querySelectorAll('.card, .step, .stat, .callout');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!finePointer) return;
+
+  islands.forEach((island) => {
+    let frame = 0;
+    island.addEventListener('pointermove', (event) => {
+      const rect = island.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        island.style.setProperty('--rx', ((0.5 - py) * 7).toFixed(2) + 'deg');
+        island.style.setProperty('--ry', ((px - 0.5) * 9).toFixed(2) + 'deg');
+        island.style.setProperty('--glow-x', (px * 100).toFixed(1) + '%');
+        island.style.setProperty('--glow-y', (py * 100).toFixed(1) + '%');
+        island.classList.add('is-tilting');
+      });
+    });
+    island.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      island.style.setProperty('--rx', '0deg');
+      island.style.setProperty('--ry', '0deg');
+      island.style.setProperty('--glow-x', '50%');
+      island.style.setProperty('--glow-y', '50%');
+      island.classList.remove('is-tilting');
+    });
+  });
+})();
+</script>
+
+
+<script>
+(() => {
+  // Плавное появление блоков при прокрутке
+  const revealTargets = document.querySelectorAll('section > .eyebrow, section > h2, section > p, section > .grid, section > .statrow, section > .steps, section > .split, section > .callout, section > ul, section > ol');
+  revealTargets.forEach((el, i) => { el.classList.add('reveal'); if(el.matches('.grid,.statrow,.steps')) el.classList.add('reveal-stagger'); });
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Повторяемое появление: элементы плавно входят в сцену и уходят,
+    // когда пользователь прокручивает их за пределы видимой области.
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        else entry.target.classList.remove('is-visible');
+      });
+    }, {threshold:0.03, rootMargin:'-4% 0px -6% 0px'});
+    revealTargets.forEach(el => observer.observe(el));
+  } else revealTargets.forEach(el => el.classList.add('is-visible'));
+  // Небольшая задержка карточек внутри появляющихся сеток
+  document.querySelectorAll('.reveal-stagger').forEach(group => [...group.children].forEach((child,i)=>child.style.setProperty('--reveal-delay',(i*85)+'ms')));
+})();
+</script>
+
+
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!fine || reduce) return;
+
+  // Custom cursor with spring-like easing (no per-frame layout reads).
+  const orb = document.createElement('span'); orb.className = 'cursor-orb'; orb.setAttribute('aria-hidden','true');
+  const core = document.createElement('span'); core.className = 'cursor-core'; core.setAttribute('aria-hidden','true');
+  document.body.append(orb, core); document.body.classList.add('has-custom-cursor');
+  let x=-100,y=-100, ox=-100,oy=-100, cx=-100,cy=-100, raf=0, active=false;
+  const move = e => { x=e.clientX; y=e.clientY; if(!raf) raf=requestAnimationFrame(tick); };
+  function tick(){
+    ox += (x-ox)*.24; oy += (y-oy)*.24; cx += (x-cx)*.52; cy += (y-cy)*.52;
+    orb.style.transform=`translate3d(${ox}px,${oy}px,0) translate(-50%,-50%)`;
+    core.style.transform=`translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;
+    if(Math.abs(x-ox)+Math.abs(y-oy)>.08) raf=requestAnimationFrame(tick); else raf=0;
+  }
+  document.addEventListener('pointermove',move,{passive:true});
+  document.addEventListener('pointerover',e=>{const target=e.target.closest('a,button,.card,.step,.stat,.callout');if(target){orb.classList.add('is-active');active=true;}},true);
+  document.addEventListener('pointerout',e=>{if(e.target.closest('a,button,.card,.step,.stat,.callout')&&!e.relatedTarget?.closest('a,button,.card,.step,.stat,.callout')){orb.classList.remove('is-active');active=false;}},true);
+  document.addEventListener('pointerdown',()=>orb.classList.add('is-pressing'));
+  document.addEventListener('pointerup',()=>orb.classList.remove('is-pressing'));
+  document.addEventListener('pointerleave',()=>{orb.classList.add('is-hidden');core.classList.add('is-hidden')});
+  document.addEventListener('pointerenter',()=>{orb.classList.remove('is-hidden');core.classList.remove('is-hidden')});
+
+  // Magnetic controls: subtle attraction, with a small travel limit.
+  const magnetic = document.querySelectorAll('.btn, nav a');
+  magnetic.forEach(el=>{
+    let rect;
+    el.addEventListener('pointermove',e=>{
+      rect=el.getBoundingClientRect();
+      const dx=(e.clientX-(rect.left+rect.width/2))/rect.width;
+      const dy=(e.clientY-(rect.top+rect.height/2))/rect.height;
+      const strength=el.classList.contains('btn')?4.5:2.2;
+      el.style.transform=`translate3d(${dx*strength}px,${dy*strength}px,0)${el.classList.contains('btn')?' scale(1.035)':''}`;
+      if(el.classList.contains('btn')){el.style.setProperty('--btn-x',`${((e.clientX-rect.left)/rect.width)*100}%`);el.style.setProperty('--btn-y',`${((e.clientY-rect.top)/rect.height)*100}%`);}
+    },{passive:true});
+    el.addEventListener('pointerleave',()=>{el.style.transform='';});
+  });
+
+  // Liquid light follows the pointer inside interactive content islands.
+  document.querySelectorAll('.card,.step,.stat,.callout').forEach(el=>{
+    const layer=document.createElement('span'); layer.className='liquid-layer'; layer.setAttribute('aria-hidden','true'); el.append(layer);
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--liquid-x',`${e.clientX-r.left}px`);el.style.setProperty('--liquid-y',`${e.clientY-r.top}px`);},{passive:true});
+  });
+})();
+</script>
+
+
+<style id="slow-luxe-motion">
+/* Медленная, кинематографичная настройка взаимодействий */
+:root{--premium-ease:cubic-bezier(.16,.78,.22,1)}
+.card,.step,.stat,.callout{
+  transition:transform 1.05s cubic-bezier(.16,.78,.22,1),
+    box-shadow 1.1s cubic-bezier(.16,.78,.22,1),
+    border-color .75s ease,filter .8s ease !important;
+}
+.card::before,.step::before,.stat::before,.callout::before{transition:opacity 1s ease,background-position 1.4s ease !important}
+.card::after,.step::after,.stat::after,.callout::after{transition:opacity .8s ease,background-position 1.6s cubic-bezier(.16,.78,.22,1),border-color .8s ease,box-shadow .8s ease !important}
+.card h3,.card p,.step:before,.stat strong,.stat span,.callout b{transition:transform 1s cubic-bezier(.16,.78,.22,1),color .8s ease !important}
+.btn{transition:transform .8s cubic-bezier(.16,.78,.22,1),box-shadow .9s ease,filter .8s ease !important}
+.btn:before{transition:transform 1.35s cubic-bezier(.16,.78,.22,1) !important}
+nav a,.hero h1,section h2{transition-duration:.8s !important}
+.reveal{transition:opacity 1.75s cubic-bezier(.22,.7,.2,1),transform 2.15s cubic-bezier(.18,.72,.2,1),filter 1.8s cubic-bezier(.22,.7,.2,1) !important;will-change:opacity,transform,filter}
+.cursor-orb{
+  width:44px;height:44px;
+  border:1px solid rgba(255,255,255,.58);
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.28),rgba(213,199,230,.10) 42%,rgba(92,75,111,.08) 100%);
+  backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+  box-shadow:inset 0 0 14px rgba(255,255,255,.22),0 0 0 1px rgba(104,83,127,.13),0 8px 30px rgba(52,39,68,.13);
+  transition:width .75s cubic-bezier(.16,.78,.22,1),height .75s cubic-bezier(.16,.78,.22,1),background .8s ease,border-color .8s ease,opacity .55s ease,box-shadow .8s ease !important;
+}
+.cursor-orb:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.38);border-radius:50%;box-shadow:0 0 16px rgba(255,255,255,.18);}
+.cursor-orb:after{content:"";position:absolute;width:5px;height:5px;left:50%;top:50%;border-radius:50%;background:rgba(255,255,255,.8);transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(255,255,255,.75)}
+.cursor-core{opacity:.82 !important;width:4px;height:4px;background:rgba(255,255,255,.92);box-shadow:0 0 9px rgba(255,255,255,.85) !important}
+.cursor-orb.is-active{width:66px;height:66px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.32),rgba(207,190,228,.16) 52%,rgba(91,72,113,.12));border-color:rgba(255,255,255,.72);box-shadow:inset 0 0 20px rgba(255,255,255,.25),0 0 0 1px rgba(104,83,127,.12),0 12px 38px rgba(52,39,68,.17)}
+.cursor-orb.is-pressing{width:36px;height:36px;background:rgba(222,211,235,.22)}
+@media(hover:none),(pointer:coarse){.cursor-orb,.cursor-core{display:none!important}}
+@media(prefers-reduced-motion:reduce){.cursor-orb{display:none!important}.card,.step,.stat,.callout,.btn,.reveal{transition:none!important}}
+</style>
+\n
+
+
+
+<style id="studio-grade-color-system">
+:root{
+  /* Core palette */
+  --brand-950:#182338;
+  --brand-900:#202d46;
+  --brand-800:#2d405d;
+  --brand-700:#3f5b78;
+  --brand-600:#587b91;
+  --teal-500:#69a9a4;
+  --teal-100:#e7f2f0;
+  --violet-500:#9187b7;
+  --violet-100:#f0eef7;
+  --amber-500:#d5a77d;
+  --amber-100:#fbf1e8;
+
+  /* Semantic tokens */
+  --ink:#253047;
+  --muted:#68758a;
+  --paper:#f7f8fb;
+  --white:#ffffff;
+  --line:#e4e9f0;
+  --accent:var(--teal-500);
+  --purple:var(--brand-700);
+  --lav:var(--violet-100);
+  --surface:rgba(255,255,255,.92);
+  --surface-raised:#ffffff;
+  --focus:rgba(105,169,164,.48);
+  --shadow-soft:0 8px 26px rgba(27,43,66,.07);
+  --shadow-hover:0 18px 42px rgba(27,43,66,.13);
+  --gradient-brand:linear-gradient(118deg,#202d46 0%,#3f5b78 56%,#587b91 100%);
+  --gradient-accent:linear-gradient(110deg,#69a9a4 0%,#9187b7 58%,#d5a77d 100%);
+  --gradient-soft:linear-gradient(135deg,#edf5f4 0%,#f2f0f8 58%,#fbf1e8 100%);
+}
+html{background:var(--paper)}
+body{
+  color:var(--ink)!important;
+  background-color:var(--paper)!important;
+  background-image:
+    radial-gradient(ellipse at 8% 8%,rgba(105,169,164,.11),transparent 34%),
+    radial-gradient(ellipse at 92% 24%,rgba(145,135,183,.12),transparent 33%),
+    radial-gradient(ellipse at 54% 96%,rgba(213,167,125,.08),transparent 38%)!important;
+}
+header,footer{background:var(--gradient-brand)!important}
+header:before{background:radial-gradient(circle,rgba(105,169,164,.28),transparent 69%)!important}
+header:after{background:radial-gradient(circle,rgba(145,135,183,.25),transparent 70%)!important}
+.brand{color:#fff}
+nav a{color:#eaf1f6!important}
+nav a:after{background:var(--gradient-accent)!important}
+.kicker{color:#b9dcd7!important}
+.hero p{color:#e5ebf3!important}
+h1,h2,h3{color:var(--ink)}
+.eyebrow{color:var(--brand-600)!important}
+.lead{color:#526078!important}
+p,li{color:inherit}
+.small,.caption,.card p{color:var(--muted)!important}
+section{border-bottom-color:var(--line)!important}
+.card,.step{
+  color:var(--ink)!important;
+  background:var(--surface-raised)!important;
+  border-color:var(--line)!important;
+  box-shadow:var(--shadow-soft)!important;
+}
+.card:nth-child(3n+1){background:linear-gradient(145deg,#fff,#f0f6f7)!important}
+.card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#f3f1f9)!important}
+.card:nth-child(3n){background:linear-gradient(145deg,#fff,#fcf4ed)!important}
+.callout{
+  color:var(--ink)!important;
+  background:var(--gradient-soft)!important;
+  border-left-color:var(--teal-500)!important;
+}
+.step:before{
+  color:var(--brand-700)!important;
+  background:linear-gradient(135deg,var(--teal-100),var(--violet-100))!important;
+}
+.stat{
+  color:#fff!important;
+  background:linear-gradient(135deg,var(--brand-900),var(--brand-700))!important;
+  box-shadow:0 10px 28px rgba(24,35,56,.16)!important;
+}
+.stat:nth-child(3n+2){background:linear-gradient(135deg,#31535c,#477b7a)!important}
+.stat:nth-child(3n){background:linear-gradient(135deg,#514a70,#756b91)!important}
+.stat strong{color:#fff!important}
+.stat span{color:#e3eaf1!important}
+.card:hover,.step:hover,.stat:hover,.callout:hover,
+.card.is-tilting,.step.is-tilting,.stat.is-tilting,.callout.is-tilting{
+  border-color:rgba(105,169,164,.62)!important;
+  box-shadow:var(--shadow-hover),0 0 30px rgba(105,169,164,.13)!important;
+}
+.card:before,.step:before,.stat:before,.callout:before{
+  background:
+    radial-gradient(240px circle at var(--glow-x,50%) var(--glow-y,50%),rgba(255,255,255,.72),transparent 62%),
+    linear-gradient(140deg,rgba(255,255,255,.35),transparent 48%,rgba(105,169,164,.08))!important;
+}
+.card:after,.step:after,.stat:after,.callout:after{border-color:rgba(255,255,255,.12)}
+.btn{
+  color:#fff!important;
+  background:linear-gradient(112deg,var(--brand-800),var(--brand-700) 58%,#527f87)!important;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 8px 22px rgba(32,45,70,.18)!important;
+}
+.btn:hover{
+  filter:brightness(1.09) saturate(1.04);
+  box-shadow:0 13px 30px rgba(32,45,70,.24),0 0 22px rgba(105,169,164,.18)!important;
+}
+.btn:after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent)!important}
+.sources a{color:#456f89!important;text-decoration-color:rgba(69,111,137,.35)}
+.sources a:hover{color:#477f7b!important}
+input,textarea,select{
+  color:var(--ink);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{
+  outline:3px solid var(--focus);
+  outline-offset:3px;
+}
+::selection{background:rgba(105,169,164,.25);color:var(--brand-950)}
+footer p{color:#d8e1eb!important}
+footer a{color:#c5e5df}
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.step:hover,.stat:hover,.callout:hover{filter:saturate(1.025)}
+}
+@media(max-width:800px){
+  body{background-attachment:scroll!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+}
+</style>
+
+
+<style id="hero-title-contrast-fix">
+/* Clear contrast for the project title in the dark hero */
+header .hero h1,
+header h1 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 3px 22px rgba(8,18,35,.30), 0 1px 2px rgba(8,18,35,.24) !important;
+  filter: none !important;
+}
+header .hero .kicker {
+  color: #c5e8e2 !important;
+  text-shadow: 0 1px 10px rgba(8,18,35,.18);
+}
+header .hero p {
+  color: #edf2f8 !important;
+  text-shadow: 0 1px 12px rgba(8,18,35,.16);
+}
+</style>
+
+
+<style id="hover-text-visibility-fix">
+/* Keep island text readable on hover: disable the old shimmer text-clipping layer */
+.card:hover h3,
+.card:hover p,
+.card.is-tilting h3,
+.card.is-tilting p,
+.step:hover,
+.step.is-tilting,
+.stat:hover strong,
+.stat:hover span,
+.stat.is-tilting strong,
+.stat.is-tilting span,
+.callout:hover,
+.callout:hover b,
+.callout.is-tilting,
+.callout.is-tilting b {
+  background-image: none !important;
+  background-color: transparent !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+.card:hover h3,.card.is-tilting h3 { color: var(--ink, #253047) !important; }
+.card:hover p,.card.is-tilting p { color: var(--muted, #68758a) !important; }
+.step:hover,.step.is-tilting { color: var(--ink, #253047) !important; }
+.stat:hover strong,.stat.is-tilting strong { color: #fff !important; }
+.stat:hover span,.stat.is-tilting span { color: #e3eaf1 !important; }
+.callout:hover,.callout.is-tilting,
+.callout:hover b,.callout.is-tilting b { color: var(--ink, #253047) !important; }
+</style>
+
+
+<style id="awwwards-motion-upgrade">
+:root{
+  --motion-luxe:cubic-bezier(.16,.84,.24,1);
+  --motion-fluid:cubic-bezier(.22,.68,.18,1);
+  --motion-time:900ms;
+}
+@media (hover:hover) and (pointer:fine) {
+  .card,.step,.stat,.callout{
+    transform:
+      perspective(1100px)
+      translate3d(0,var(--lift,0px),0)
+      rotateX(var(--rx,0deg))
+      rotateY(var(--ry,0deg))
+      scale(var(--scale,1));
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    will-change:transform,box-shadow;
+    transition:
+      transform 1.05s var(--motion-luxe),
+      box-shadow 1.1s var(--motion-luxe),
+      border-color .8s ease,
+      filter .8s ease !important;
+  }
+  .card:hover,.step:hover,.stat:hover,.callout:hover,
+  .card.is-tilting,.step.is-tilting,.stat.is-tilting,.callout.is-tilting{
+    --lift:-7px;
+    --scale:1.018;
+    filter:saturate(1.035);
+  }
+  .card:before,.step:before,.stat:before,.callout:before{
+    background:
+      radial-gradient(300px circle at var(--glow-x,50%) var(--glow-y,50%),rgba(255,255,255,.7),transparent 66%),
+      linear-gradient(135deg,rgba(255,255,255,.30),transparent 46%,rgba(105,169,164,.09)) !important;
+    transition:opacity .8s ease,background-position 1s ease !important;
+  }
+  .card:after,.step:after,.stat:after,.callout:after{
+    background:linear-gradient(112deg,transparent 18%,rgba(255,255,255,.42) 48%,transparent 72%);
+    background-size:240% 100%;
+    background-position:130% 0;
+    opacity:0;
+    transition:background-position 1.25s var(--motion-luxe),opacity .65s ease !important;
+  }
+  .card:hover:after,.step:hover:after,.stat:hover:after,.callout:hover:after,
+  .card.is-tilting:after,.step.is-tilting:after,.stat.is-tilting:after,.callout.is-tilting:after{
+    opacity:.9;background-position:-100% 0;
+  }
+}
+/* Layered content depth without changing text color or clipping glyphs */
+.card h3,.card p,.step p,.stat strong,.stat span,.callout b,.callout p{
+  transition:transform .85s var(--motion-luxe),color .6s ease !important;
+}
+@media (hover:hover) and (pointer:fine){
+  .card:hover h3,.card:hover p,.step:hover p,.stat:hover strong,.stat:hover span,.callout:hover b,.callout:hover p{
+    transform:translate3d(0,-1px,18px);
+  }
+}
+/* Refined magnetic button feedback */
+.btn{
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  transform-origin:center;
+  transition:
+    transform .72s var(--motion-luxe),
+    box-shadow .85s ease,
+    filter .75s ease,
+    background-position 1s ease !important;
+}
+.btn:before{
+  content:"";
+  position:absolute;inset:-1px;
+  border-radius:inherit;z-index:-1;pointer-events:none;
+  background:radial-gradient(130px circle at var(--btn-x,50%) var(--btn-y,50%),rgba(255,255,255,.30),transparent 70%);
+  opacity:0;transition:opacity .55s ease;
+}
+.btn:hover:before{opacity:1}
+.btn:active{transform:translate3d(0,1px,0) scale(.975)!important;filter:brightness(.97)}
+nav a{transition:color .45s ease,text-shadow .55s ease,transform .6s var(--motion-luxe)!important}
+nav a:hover{transform:translateY(-2px)}
+/* Light-trail cursor accents */
+.cursor-trail{
+  position:fixed;left:0;top:0;width:8px;height:8px;border-radius:50%;
+  pointer-events:none;z-index:9997;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,.72),rgba(105,169,164,.25) 55%,transparent 75%);
+  filter:blur(1px);transform:translate3d(-100px,-100px,0);
+  transition:opacity .35s ease;
+  will-change:transform,opacity;
+}
+.cursor-orb{will-change:transform,width,height,opacity;mix-blend-mode:screen}
+.cursor-orb.is-active{box-shadow:inset 0 0 15px rgba(255,255,255,.22),0 0 0 1px rgba(105,169,164,.18),0 0 26px rgba(105,169,164,.20)!important}
+.cursor-orb.is-pressing{filter:brightness(1.18)}
+/* Cinematic scroll entrance; opacity-only fallback avoids springy text movement */
+.reveal{
+  transform:none!important;
+  filter:none!important;
+  transition:opacity 1.45s var(--motion-fluid)!important;
+  will-change:opacity;
+}
+.reveal.is-visible{transform:none!important;filter:none!important}
+section.motion-seen{isolation:isolate}
+section.motion-seen:before{opacity:1}
+footer{position:relative;overflow:hidden}
+footer:before{
+  content:"";position:absolute;inset:-50% -20%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 100%,rgba(105,169,164,.16),transparent 52%);
+  transform:translate3d(0,15%,0);transition:transform 1.4s var(--motion-luxe);
+}
+footer:hover:before{transform:translate3d(0,0,0)}
+@media(hover:none),(pointer:coarse){
+  .cursor-orb,.cursor-core,.cursor-trail{display:none!important}
+  .card,.step,.stat,.callout{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+  .cursor-orb,.cursor-core,.cursor-trail{display:none!important}
+  .reveal{opacity:1!important}
+}
+</style>
+
+
+<script id="awwwards-motion-engine">
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const islands = [...document.querySelectorAll('.card,.step,.stat,.callout')];
+  const sections = [...document.querySelectorAll('main section')];
+  if (reduce) {
+    islands.forEach(el => {el.style.removeProperty('--rx');el.style.removeProperty('--ry')});
+    return;
+  }
+
+  // Scroll choreography: quiet opacity reveals and subtle section depth.
+  if ('IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('motion-seen', entry.isIntersecting);
+      });
+    }, {threshold:.12, rootMargin:'-8% 0px -8% 0px'});
+    sections.forEach(section => sectionObserver.observe(section));
+  }
+
+  // Stagger only whole content groups, never individual letters (keeps reading calm).
+  const revealItems = document.querySelectorAll('section > .eyebrow,section > h2,section > .lead,section > p,section > .grid,section > .statrow,section > .steps,section > .split,section > .callout,section > ul,section > ol');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('motion-visible');
+        else entry.target.classList.remove('motion-visible');
+      });
+    }, {threshold:.08, rootMargin:'-5% 0px -7% 0px'});
+    revealItems.forEach((el,i) => {
+      el.classList.add('motion-reveal');
+      if (el.matches('.grid,.statrow,.steps')) el.dataset.motionDelay = '1';
+      revealObserver.observe(el);
+    });
+  }
+
+  if (!fine) return;
+
+  // High precision card tilt + pointer-tracked light, one RAF per island.
+  islands.forEach(el => {
+    let raf = 0, latest = null;
+    const move = event => {
+      const rect = el.getBoundingClientRect();
+      latest = {
+        x:(event.clientX-rect.left)/rect.width,
+        y:(event.clientY-rect.top)/rect.height
+      };
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        if (!latest) {raf=0;return;}
+        const {x,y}=latest;
+        const tiltX=(.5-y)*12;
+        const tiltY=(x-.5)*14;
+        el.style.setProperty('--rx',tiltX.toFixed(2)+'deg');
+        el.style.setProperty('--ry',tiltY.toFixed(2)+'deg');
+        el.style.setProperty('--glow-x',(x*100).toFixed(1)+'%');
+        el.style.setProperty('--glow-y',(y*100).toFixed(1)+'%');
+        el.classList.add('is-tilting');
+        raf=0;
+      });
+    };
+    const leave = () => {
+      latest=null;
+      if (raf) cancelAnimationFrame(raf);
+      raf=0;
+      el.style.setProperty('--rx','0deg');
+      el.style.setProperty('--ry','0deg');
+      el.style.setProperty('--glow-x','50%');
+      el.style.setProperty('--glow-y','50%');
+      el.classList.remove('is-tilting');
+    };
+    el.addEventListener('pointermove',move,{passive:true});
+    el.addEventListener('pointerleave',leave,{passive:true});
+  });
+
+  // Short, restrained light trail: reuses the custom glass cursor, avoids particle spam.
+  const orb=document.querySelector('.cursor-orb');
+  if (orb) {
+    const trails=[0,1,2].map((_,i)=>{
+      const dot=document.createElement('span');
+      dot.className='cursor-trail';
+      dot.style.width=(7-i*1.5)+'px';
+      dot.style.height=(7-i*1.5)+'px';
+      dot.style.opacity=String(.34-i*.08);
+      document.body.appendChild(dot);
+      return {el:dot,x:-100,y:-100,lag:.16+i*.09};
+    });
+    let targetX=-100,targetY=-100,frame=0;
+    document.addEventListener('pointermove',event=>{
+      targetX=event.clientX;targetY=event.clientY;
+      if(!frame) frame=requestAnimationFrame(tick);
+    },{passive:true});
+    function tick(){
+      let moving=false;
+      trails.forEach(t=>{
+        t.x+=(targetX-t.x)*t.lag;
+        t.y+=(targetY-t.y)*t.lag;
+        t.el.style.transform=`translate3d(${t.x}px,${t.y}px,0) translate(-50%,-50%)`;
+        t.el.style.opacity='.9';
+        if(Math.abs(targetX-t.x)+Math.abs(targetY-t.y)>.6) moving=true;
+      });
+      if(moving) frame=requestAnimationFrame(tick);
+      else frame=0;
+    }
+    document.addEventListener('pointerleave',()=>trails.forEach(t=>t.el.style.opacity='0'));
+    document.addEventListener('pointerenter',()=>trails.forEach(t=>t.el.style.opacity='.7'));
+  }
+
+  // Cursor shape states: compact ring for text, slightly expanded ring for controls.
+  document.addEventListener('pointerover',event=>{
+    const target=event.target.closest('a,button,.btn');
+    if (target) document.body.classList.add('cursor-on-control');
+  },true);
+  document.addEventListener('pointerout',event=>{
+    if (event.target.closest('a,button,.btn') && !event.relatedTarget?.closest?.('a,button,.btn')) {
+      document.body.classList.remove('cursor-on-control');
+    }
+  },true);
+})();
+</script>
+<style id="cursor-control-state">
+.cursor-on-control .cursor-orb{width:26px!important;height:26px!important}
+</style>
+
+
+<style id="immersive-10d-motion">
+/* IMMERSIVE DEPTH: layered 3D islands, cinematic light and tactile movement */
+:root{
+  --depth-ease:cubic-bezier(.16,.84,.24,1);
+  --depth-glow:rgba(105,169,164,.22);
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .card,.step,.stat,.callout{
+    perspective:1500px;
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    will-change:transform;
+    transition:
+      transform .82s var(--depth-ease),
+      box-shadow .82s var(--depth-ease),
+      border-color .65s ease,
+      filter .65s ease !important;
+  }
+  .card:hover,.step:hover,.stat:hover,.callout:hover,
+  .card.is-tilting,.step.is-tilting,.stat.is-tilting,.callout.is-tilting{
+    --lift:-11px;
+    --scale:1.035;
+    filter:saturate(1.08) brightness(1.015);
+    box-shadow:
+      0 3px 0 rgba(255,255,255,.62),
+      0 12px 22px rgba(27,43,66,.12),
+      0 28px 54px rgba(27,43,66,.19),
+      0 48px 80px rgba(27,43,66,.12),
+      0 0 34px var(--depth-glow),
+      inset 0 1px 0 rgba(255,255,255,.96) !important;
+  }
+  .card h3,.card p,.step p,.stat strong,.stat span,.callout b,.callout p{
+    transform:translate3d(0,0,18px);
+    transform-style:preserve-3d;
+    transition:transform .75s var(--depth-ease),text-shadow .65s ease !important;
+  }
+  .card:hover h3,.card:hover p,.step:hover p,.stat:hover strong,.stat:hover span,
+  .callout:hover b,.callout:hover p,
+  .card.is-tilting h3,.card.is-tilting p,.step.is-tilting p,
+  .stat.is-tilting strong,.stat.is-tilting span,.callout.is-tilting b,.callout.is-tilting p{
+    transform:translate3d(0,-2px,42px);
+    text-shadow:0 8px 22px rgba(31,48,72,.14);
+  }
+  .card:before,.step:before,.stat:before,.callout:before{
+    transform:translateZ(1px);
+    opacity:.52;
+    transition:opacity .7s ease,filter .7s ease !important;
+  }
+  .card:hover:before,.step:hover:before,.stat:hover:before,.callout:hover:before,
+  .card.is-tilting:before,.step.is-tilting:before,.stat.is-tilting:before,.callout.is-tilting:before{
+    opacity:1;filter:brightness(1.12);
+  }
+  .card:after,.step:after,.stat:after,.callout:after{
+    transform:translateZ(3px);
+    border-radius:inherit;
+    pointer-events:none;
+  }
+  .hero .btn,.btn{
+    transform-style:preserve-3d;
+    box-shadow:0 10px 24px rgba(24,35,56,.18),0 2px 0 rgba(255,255,255,.25) inset !important;
+    transition:transform .55s var(--depth-ease),box-shadow .65s ease,filter .5s ease !important;
+  }
+  .btn:hover{
+    transform:translate3d(0,-5px,18px) scale(1.055) !important;
+    box-shadow:0 18px 34px rgba(24,35,56,.24),0 0 28px rgba(105,169,164,.22) !important;
+  }
+  nav a:hover{ text-shadow:0 0 18px rgba(255,255,255,.72); }
+}
+/* Cinematic hero depth: slow ambient light, no constant layout work */
+header{isolation:isolate;transform-style:preserve-3d}
+header:before,header:after{will-change:transform,opacity}
+.hero h1{
+  text-shadow:0 2px 0 rgba(255,255,255,.10),0 12px 34px rgba(10,20,40,.22);
+  transform-style:preserve-3d;
+}
+.hero .kicker{letter-spacing:.2em}
+section h2{transform-style:preserve-3d}
+section h2:after{box-shadow:0 0 14px rgba(105,169,164,.22)}
+/* Calm scroll reveals with subtle depth, never bouncing text */
+.motion-reveal{
+  opacity:0;
+  transform:translate3d(0,18px,-12px);
+  transition:opacity 1.15s ease,transform 1.15s var(--depth-ease);
+  will-change:opacity,transform;
+}
+.motion-reveal.motion-visible{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+@media (prefers-reduced-motion:reduce){
+  .motion-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .card,.step,.stat,.callout,.btn{transform:none!important;transition:none!important}
+}
+@media (hover:none),(pointer:coarse){
+  .card,.step,.stat,.callout{transform:none!important;box-shadow:0 12px 28px rgba(27,43,66,.12)!important}
+}
+</style>
+<script id="immersive-10d-motion-engine">
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  // Reveal observer uses opacity + a small depth shift; no per-frame scroll listener.
+  const reveal = document.querySelectorAll('main section > .eyebrow,main section > h2,main section > p,main section > .grid,main section > .statrow,main section > .steps,main section > .split,main section > .callout,main section > ul,main section > ol');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('motion-visible', entry.isIntersecting);
+      });
+    }, {threshold:.06, rootMargin:'-6% 0px -8% 0px'});
+    reveal.forEach(el => {el.classList.add('motion-reveal');io.observe(el);});
+  } else reveal.forEach(el => el.classList.add('motion-visible'));
+})();
+</script>
+
+</body></html>
